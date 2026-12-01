@@ -18,10 +18,18 @@ void main() {
   });
 
   group('PhoneValidation', () {
-    test('strict fails implausible NSN for Egypt', () {
+    test('strict fails implausible NSN for Egypt (leading zero reported first)', () {
       final eg = CountriesData.findByIsoCode('EG')!;
       expect(
         PhoneValidation.validateNationalNumber(country: eg, nationalDigits: '0000000000', strict: true),
+        PhoneValidationIssue.startsWithZero,
+      );
+    });
+
+    test('strict fails for a country without prefixes', () {
+      final ca = CountriesData.findByIsoCode('CA')!;
+      expect(
+        PhoneValidation.validateNationalNumber(country: ca, nationalDigits: '0000000000', strict: true),
         PhoneValidationIssue.invalidNationalNumber,
       );
     });

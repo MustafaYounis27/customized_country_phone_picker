@@ -1,3 +1,14 @@
+## 0.7.0
+
+- **Clearer length message:** when a country's `minLength == maxLength`, the error reads `Phone number must be 10 digits` instead of `between 10 and 10 digits`.
+- **First-digit validation:** new optional `CountryModel.validPrefixes` (allowed leading digits of the national number). Built in for all priority countries, checking the **first digit** of mobile numbers: Egypt `1`, Saudi Arabia `5`, UAE `5`, Kuwait `4/5/6/9`, Bahrain `3/6`, Oman `7/9`, Qatar `3/5/6/7`, Jordan `7`, Lebanon `3/7/8`, Iraq `7`. Runs before the length check and does not need strict mode, so the user sees *why* a number is wrong:
+  - `PhoneValidationIssue.startsWithZero`: `Phone number should not start with 0`
+  - `PhoneValidationIssue.invalidPrefix`: `Phone number must start with 1` (or `… with 4, 5, 6 or 9`)
+  - Because these are mobile ranges, landline numbers in these countries are now rejected. Pass your own `countries` with `validPrefixes: null` to allow them.
+- **Arabic validation messages:** default errors are in Arabic when `CountryPhoneInput.locale` is `ar` (the same setting used for country names), e.g. `يجب أن يبدأ رقم الهاتف بـ 1`. Also available via `defaultPhoneValidationMessage(..., locale: 'ar')`, `PhoneValidation.messageFor(..., locale:)` and `CountryModel.validatePhoneNumber(number, locale: 'ar')`. A custom `validationMessageBuilder` still takes precedence.
+- New helpers: `PhoneValidation.validatePrefix`, `PhoneValidation.validateBasic` (empty, prefix, length) and `joinWithOr` (with `or` / `separator` for localized lists). `CountryModel.validateNationalDigitsIssue` / `validatePhoneNumber` now include the prefix check.
+- **Heads-up:** `PhoneValidationIssue` has two new values. An exhaustive `switch` in a custom `validationMessageBuilder` must handle them, or fall back to `defaultPhoneValidationMessage`.
+
 ## 0.6.1
 
 - **Fix max-length typing:** when typing digit-by-digit, input stops at the country's `maxLength` instead of truncating leading digits. Truncation from the start applies **only on paste** (multi-character insert or bulk change).

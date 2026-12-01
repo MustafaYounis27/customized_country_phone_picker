@@ -3,8 +3,14 @@ import 'package:customized_country_phone_picker/customized_country_phone_picker.
 
 void main() {
   const egypt = CountryModel(
-    nameEn: 'Egypt', nameAr: 'مصر', isoCode: 'EG', dialCode: '+20',
-    flag: '🇪🇬', minLength: 10, maxLength: 10, exampleNumber: '1001234567',
+    nameEn: 'Egypt',
+    nameAr: 'مصر',
+    isoCode: 'EG',
+    dialCode: '+20',
+    flag: '🇪🇬',
+    minLength: 10,
+    maxLength: 10,
+    exampleNumber: '1001234567',
   );
 
   group('CountryModel', () {
@@ -21,11 +27,27 @@ void main() {
     test('validatePhoneNumber returns error for too long', () => expect(egypt.validatePhoneNumber('12345678901'), isNotNull));
     test('getFullNumber prepends dial code', () => expect(egypt.getFullNumber('1001234567'), '+201001234567'));
     test('equality by isoCode', () {
-      const same = CountryModel(nameEn: 'Different', nameAr: 'مختلف', isoCode: 'EG', dialCode: '+20', flag: '🇪🇬', minLength: 10, maxLength: 10);
+      const same = CountryModel(
+        nameEn: 'Different',
+        nameAr: 'مختلف',
+        isoCode: 'EG',
+        dialCode: '+20',
+        flag: '🇪🇬',
+        minLength: 10,
+        maxLength: 10,
+      );
       expect(egypt, equals(same));
     });
     test('different isoCode means not equal', () {
-      const sa = CountryModel(nameEn: 'Saudi Arabia', nameAr: 'السعودية', isoCode: 'SA', dialCode: '+966', flag: '🇸🇦', minLength: 9, maxLength: 9);
+      const sa = CountryModel(
+        nameEn: 'Saudi Arabia',
+        nameAr: 'السعودية',
+        isoCode: 'SA',
+        dialCode: '+966',
+        flag: '🇸🇦',
+        minLength: 9,
+        maxLength: 9,
+      );
       expect(egypt, isNot(equals(sa)));
     });
   });

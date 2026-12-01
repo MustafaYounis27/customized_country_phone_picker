@@ -15,11 +15,7 @@ class CountryPickerState {
   final String searchQuery;
 
   /// Creates a [CountryPickerState].
-  const CountryPickerState({
-    required this.priorityCountries,
-    required this.filteredCountries,
-    this.searchQuery = '',
-  });
+  const CountryPickerState({required this.priorityCountries, required this.filteredCountries, this.searchQuery = ''});
 }
 
 /// A [ValueNotifier] that manages country filtering and search logic.
@@ -27,12 +23,10 @@ class CountryPickerNotifier extends ValueNotifier<CountryPickerState> {
   final List<CountryModel> _allCountries;
   final Set<String> _priorityCodes;
 
-  CountryPickerNotifier({
-    List<CountryModel>? countries,
-    List<String>? priorityCodes,
-  })  : _allCountries = countries ?? CountriesData.all,
-        _priorityCodes = (priorityCodes ?? CountriesData.priorityCountryCodes).toSet(),
-        super(const CountryPickerState(priorityCountries: [], filteredCountries: [])) {
+  CountryPickerNotifier({List<CountryModel>? countries, List<String>? priorityCodes})
+    : _allCountries = countries ?? CountriesData.all,
+      _priorityCodes = (priorityCodes ?? CountriesData.priorityCountryCodes).toSet(),
+      super(const CountryPickerState(priorityCountries: [], filteredCountries: [])) {
     _emit(_buildInitial());
   }
 
@@ -63,11 +57,7 @@ class CountryPickerNotifier extends ValueNotifier<CountryPickerState> {
     final priorityMatches = allMatches.where((c) => _priorityCodes.contains(c.isoCode)).toList();
     final restMatches = allMatches.where((c) => !_priorityCodes.contains(c.isoCode)).toList();
 
-    _emit(CountryPickerState(
-      priorityCountries: priorityMatches,
-      filteredCountries: restMatches,
-      searchQuery: q,
-    ));
+    _emit(CountryPickerState(priorityCountries: priorityMatches, filteredCountries: restMatches, searchQuery: q));
   }
 
   void clearSearch() {

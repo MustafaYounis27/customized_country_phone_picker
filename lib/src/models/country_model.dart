@@ -29,6 +29,12 @@ class CountryModel {
   /// An optional example phone number shown as a hint in the input field.
   final String? exampleNumber;
 
+  /// Allowed leading digits of the national number (no trunk `0`), e.g. `['1']` for Egyptian
+  /// mobiles or `['4', '5', '6', '9']` for Kuwait. Built-in data checks the first digit only. When set, numbers that don't start with one of these fail with
+  /// [PhoneValidationIssue.startsWithZero] or [PhoneValidationIssue.invalidPrefix].
+  /// `null` (the default) skips the prefix check.
+  final List<String>? validPrefixes;
+
   /// Creates a [CountryModel].
   const CountryModel({
     required this.nameEn,
@@ -39,6 +45,7 @@ class CountryModel {
     required this.minLength,
     required this.maxLength,
     this.exampleNumber,
+    this.validPrefixes,
   });
 
   /// Returns the country name for the given [locale].
@@ -46,23 +53,24 @@ class CountryModel {
   /// Returns [nameAr] when [locale] starts with "ar", otherwise [nameEn].
   String getName(String locale) => locale.startsWith('ar') ? nameAr : nameEn;
 
-  /// Length-only validation result for national [digits] (no dial prefix).
+  /// Prefix + length validation result for national [digits] (no dial prefix).
   ///
   /// See [PhoneValidation.validateNationalNumber] for strict (pattern) checks.
   PhoneValidationIssue? validateNationalDigitsIssue(String digits) =>
-      PhoneValidation.validateLengthOnly(this, digits);
+      PhoneValidation.validateBasic(this, digits);
 
-  /// Validates a phone [number] against this country's length constraints.
+  /// Validates a phone [number] against this country's prefix and length constraints.
   ///
   /// Returns an error message string if validation fails, or `null` if valid.
-  /// Messages are English; use [validateNationalDigitsIssue] with
-  /// [defaultPhoneValidationMessage] or [PhoneValidation.messageFor] to localize.
-  String? validatePhoneNumber(String number) {
+  /// Messages are English by default, or Arabic when [locale] starts with `ar`. For other
+  /// languages use [validateNationalDigitsIssue] with your own messages.
+  String? validatePhoneNumber(String number, {String locale = 'en'}) {
     final issue = validateNationalDigitsIssue(number);
     if (issue == null) return null;
     return defaultPhoneValidationMessage(
       issue,
       PhoneValidationContext(country: this, nationalDigits: number),
+      locale: locale,
     );
   }
 
