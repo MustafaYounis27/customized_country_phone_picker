@@ -66,4 +66,25 @@ void main() {
     await tester.pump();
     expect(find.text('يجب أن يبدأ رقم الهاتف بـ 1'), findsOneWidget);
   });
+
+  testWidgets('switching locale re-renders the current error', (tester) async {
+    final controller = TextEditingController(text: '2');
+    Widget build(String locale) => MaterialApp(
+      home: Scaffold(
+        body: CountryPhoneInput(
+          controller: controller,
+          onCountryChanged: (_) {},
+          locale: locale,
+          autovalidateMode: AutovalidateMode.always,
+        ),
+      ),
+    );
+    await tester.pumpWidget(build('en'));
+    await tester.pump();
+    expect(find.text('Phone number must start with 1'), findsOneWidget);
+
+    await tester.pumpWidget(build('ar'));
+    await tester.pump();
+    expect(find.text('يجب أن يبدأ رقم الهاتف بـ 1'), findsOneWidget);
+  });
 }

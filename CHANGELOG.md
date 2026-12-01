@@ -1,3 +1,8 @@
+## Unreleased
+
+- **Fix:** `CountryPhoneInput` re-validates when `locale` changes, so a visible error switches language immediately instead of on the next keystroke.
+- Example app: new **Validation** tab with an English / العربية toggle and tap-to-try sample numbers for Egypt and Kuwait.
+
 ## 0.7.0
 
 - **Clearer length message:** when a country's `minLength == maxLength`, the error reads `Phone number must be 10 digits` instead of `between 10 and 10 digits`.
