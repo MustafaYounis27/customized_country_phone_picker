@@ -103,10 +103,7 @@ class InternationalPasteFormatter extends TextInputFormatter {
   static TextEditingValue _withTruncatedDigits(TextEditingValue value, int maxLength) {
     final truncated = truncateToMaxLength(value.text, maxLength);
     if (truncated == value.text) return value;
-    return TextEditingValue(
-      text: truncated,
-      selection: TextSelection.collapsed(offset: truncated.length),
-    );
+    return TextEditingValue(text: truncated, selection: TextSelection.collapsed(offset: truncated.length));
   }
 
   /// On paste, keeps trailing digits; on typing, rejects input beyond [maxLength].
@@ -154,21 +151,15 @@ class InternationalPasteFormatter extends TextInputFormatter {
     final allowSingleDigitCountryCode = hasPlus || hasExitCode;
 
     final matches = CountriesData.countriesMatchingLeadingDigits(digitized, countries);
-    final viable = matches
-        .where((c) {
+    final viable =
+        matches.where((c) {
           final plen = c.dialCode.replaceFirst('+', '').length;
           return plen >= 2 || allowSingleDigitCountryCode;
-        })
-        .toList();
+        }).toList();
 
     if (viable.isEmpty) return null;
 
-    final country = _resolvePasteCountry(
-      matches: viable,
-      current: current,
-      priorityIsoCodes: priorityIsoCodes,
-      policy: policy,
-    );
+    final country = _resolvePasteCountry(matches: viable, current: current, priorityIsoCodes: priorityIsoCodes, policy: policy);
     if (country == null) return null;
 
     final prefixLen = country.dialCode.replaceFirst('+', '').length;
@@ -206,10 +197,7 @@ class InternationalPasteFormatter extends TextInputFormatter {
         });
         return _enforceMaxLength(
           oldValue: oldValue,
-          newValue: TextEditingValue(
-            text: parsed.national,
-            selection: TextSelection.collapsed(offset: parsed.national.length),
-          ),
+          newValue: TextEditingValue(text: parsed.national, selection: TextSelection.collapsed(offset: parsed.national.length)),
           maxLength: limit,
           isPaste: true,
         );

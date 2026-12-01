@@ -136,8 +136,7 @@ class CountryPhoneInput extends StatefulWidget {
   final bool useStrictPhoneValidation;
 
   /// Builds the error line for a [PhoneValidationIssue]. Use with [AppLocalizations].
-  final String Function(BuildContext context, PhoneValidationIssue issue, PhoneValidationContext ctx)?
-      validationMessageBuilder;
+  final String Function(BuildContext context, PhoneValidationIssue issue, PhoneValidationContext ctx)? validationMessageBuilder;
 
   /// When `true`, pasting values such as `+20…` or `00…` sets the country and strips the prefix.
   final bool detectCountryOnPaste;
@@ -234,15 +233,16 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
       nationalDigits: text,
       strict: widget.useStrictPhoneValidation,
     );
-    final msg = issue == null
-        ? null
-        : PhoneValidation.messageFor(
-            issue,
-            PhoneValidationContext(country: _selectedCountry, nationalDigits: text),
-            builder: widget.validationMessageBuilder,
-            context: context,
-            locale: widget.locale,
-          );
+    final msg =
+        issue == null
+            ? null
+            : PhoneValidation.messageFor(
+              issue,
+              PhoneValidationContext(country: _selectedCountry, nationalDigits: text),
+              builder: widget.validationMessageBuilder,
+              context: context,
+              locale: widget.locale,
+            );
     setState(() => _internalValidationMessage = msg);
   }
 
@@ -279,8 +279,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
 
   DialCodeDisplay get _dialCodeDisplay => widget.dialCodeDisplay ?? widget.theme?.dialCodeDisplay ?? DialCodeDisplay.inField;
 
-  CountryPhoneInputLayout get _layout =>
-      widget.layout ?? widget.theme?.layout ?? CountryPhoneInputLayout.separated;
+  CountryPhoneInputLayout get _layout => widget.layout ?? widget.theme?.layout ?? CountryPhoneInputLayout.separated;
 
   CountryIdentifierDisplay get _countryIdentifierDisplay =>
       widget.countryIdentifierDisplay ?? widget.theme?.countryIdentifierDisplay ?? CountryIdentifierDisplay.flag;
@@ -345,16 +344,17 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
       mainAxisSize: MainAxisSize.min,
       children: [
         IntrinsicHeight(
-          child: _isInlinePrefix
-              ? _buildPhoneField(colorScheme, textTheme)
-              : Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _buildCountryBox(colorScheme, textTheme),
-                    SizedBox(width: _fieldDeco.gapWithCountryBox),
-                    Expanded(child: _buildPhoneField(colorScheme, textTheme)),
-                  ],
-                ),
+          child:
+              _isInlinePrefix
+                  ? _buildPhoneField(colorScheme, textTheme)
+                  : Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildCountryBox(colorScheme, textTheme),
+                      SizedBox(width: _fieldDeco.gapWithCountryBox),
+                      Expanded(child: _buildPhoneField(colorScheme, textTheme)),
+                    ],
+                  ),
         ),
         if (_effectiveErrorText != null) ...[
           const SizedBox(height: 4),
@@ -374,8 +374,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
       return Text(_selectedCountry.flag, style: TextStyle(fontSize: deco.flagSize));
     }
 
-    final labelStyle =
-        deco.dialCodeStyle ?? textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface) ?? const TextStyle(fontSize: 14);
+    final labelStyle = deco.dialCodeStyle ?? textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface) ?? const TextStyle(fontSize: 14);
     return Text(_selectedCountry.isoCode, style: labelStyle);
   }
 
@@ -402,10 +401,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
             SizedBox(width: boxDeco.spacing),
           ],
           Text('(${_selectedCountry.dialCode})', style: labelStyle),
-          if (boxDeco.showArrow) ...[
-            SizedBox(width: boxDeco.spacing),
-            Icon(boxDeco.arrowIcon, size: boxDeco.arrowSize, color: arrowColor),
-          ],
+          if (boxDeco.showArrow) ...[SizedBox(width: boxDeco.spacing), Icon(boxDeco.arrowIcon, size: boxDeco.arrowSize, color: arrowColor)],
           SizedBox(width: fieldDeco.prefixSpacing),
         ],
       ),
@@ -473,12 +469,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
       );
 
       if (_isInlinePrefix) {
-        return Row(
-          children: [
-            _buildInlineCountryPrefix(colorScheme, textTheme),
-            Expanded(child: field),
-          ],
-        );
+        return Row(children: [_buildInlineCountryPrefix(colorScheme, textTheme), Expanded(child: field)]);
       }
 
       return field;

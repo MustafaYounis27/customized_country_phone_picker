@@ -5,14 +5,7 @@ import '../theme/country_phone_picker_theme.dart';
 
 /// A single row in the country picker list showing flag, name, and dial code.
 class CountryListTile extends StatelessWidget {
-  const CountryListTile({
-    super.key,
-    required this.country,
-    required this.locale,
-    required this.onTap,
-    this.isSelected = false,
-    this.theme,
-  });
+  const CountryListTile({super.key, required this.country, required this.locale, required this.onTap, this.isSelected = false, this.theme});
 
   final CountryModel country;
   final String locale;
