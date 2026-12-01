@@ -194,7 +194,8 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
     }
     if (oldWidget.autovalidateMode != widget.autovalidateMode ||
         oldWidget.useStrictPhoneValidation != widget.useStrictPhoneValidation ||
-        oldWidget.errorText != widget.errorText) {
+        oldWidget.errorText != widget.errorText ||
+        oldWidget.locale != widget.locale) {
       _maybeRevalidate();
     }
   }
