@@ -184,11 +184,13 @@ Use `autovalidateMode` with an optional `validationMessageBuilder` to localize e
 
 Errors explain **why** a number is invalid. When a country's min and max length are equal, the message is `Phone number must be 10 digits`. Countries with `validPrefixes` report a wrong **first digit** before the length. This is built in for the priority countries (mobile ranges): EG `1`, SA `5`, AE `5`, KW `4/5/6/9`, BH `3/6`, OM `7/9`, QA `3/5/6/7`, JO `7`, LB `3/7/8`, IQ `7`.
 
-| Input (Egypt) | Issue | Default message |
-| --- | --- | --- |
-| `0100123456` | `startsWithZero` | Phone number should not start with 0 |
-| `2001234567` | `invalidPrefix` | Phone number must start with 1 |
-| `100` | `lengthOutOfRange` | Phone number must be 10 digits |
+| Input (Egypt) | Issue | English (default) | Arabic (`locale: 'ar'`) |
+| --- | --- | --- | --- |
+| `0100123456` | `startsWithZero` | Phone number should not start with 0 | يجب ألا يبدأ رقم الهاتف بـ 0 |
+| `2001234567` | `invalidPrefix` | Phone number must start with 1 | يجب أن يبدأ رقم الهاتف بـ 1 |
+| `100` | `lengthOutOfRange` | Phone number must be 10 digits | يجب أن يتكون رقم الهاتف من 10 أرقام |
+
+Default messages follow the widget's `locale` (`'en'` or `'ar'`, the same setting used for country names). For other languages, use `validationMessageBuilder`.
 
 Add or override prefixes for any country with `CountryModel(..., validPrefixes: ['5'])` in your own `countries` list.
 

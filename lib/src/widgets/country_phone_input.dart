@@ -73,7 +73,7 @@ class CountryPhoneInput extends StatefulWidget {
   /// Error text displayed below the input. Overrides internal validation text.
   final String? errorText;
 
-  /// Locale used for country names — "en" for English, "ar" for Arabic.
+  /// Locale for country names and default validation messages — "en" for English, "ar" for Arabic.
   final String locale;
 
   /// Called when the phone number text changes.
@@ -241,6 +241,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
             PhoneValidationContext(country: _selectedCountry, nationalDigits: text),
             builder: widget.validationMessageBuilder,
             context: context,
+            locale: widget.locale,
           );
     setState(() => _internalValidationMessage = msg);
   }

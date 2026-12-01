@@ -62,14 +62,15 @@ class CountryModel {
   /// Validates a phone [number] against this country's prefix and length constraints.
   ///
   /// Returns an error message string if validation fails, or `null` if valid.
-  /// Messages are English; use [validateNationalDigitsIssue] with
-  /// [defaultPhoneValidationMessage] or [PhoneValidation.messageFor] to localize.
-  String? validatePhoneNumber(String number) {
+  /// Messages are English by default, or Arabic when [locale] starts with `ar`. For other
+  /// languages use [validateNationalDigitsIssue] with your own messages.
+  String? validatePhoneNumber(String number, {String locale = 'en'}) {
     final issue = validateNationalDigitsIssue(number);
     if (issue == null) return null;
     return defaultPhoneValidationMessage(
       issue,
       PhoneValidationContext(country: this, nationalDigits: number),
+      locale: locale,
     );
   }
 

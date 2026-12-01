@@ -5,7 +5,8 @@
   - `PhoneValidationIssue.startsWithZero`: `Phone number should not start with 0`
   - `PhoneValidationIssue.invalidPrefix`: `Phone number must start with 1` (or `… with 4, 5, 6 or 9`)
   - Because these are mobile ranges, landline numbers in these countries are now rejected. Pass your own `countries` with `validPrefixes: null` to allow them.
-- New helpers: `PhoneValidation.validatePrefix`, `PhoneValidation.validateBasic` (empty, prefix, length) and `joinWithOr`. `CountryModel.validateNationalDigitsIssue` / `validatePhoneNumber` now include the prefix check.
+- **Arabic validation messages:** default errors are in Arabic when `CountryPhoneInput.locale` is `ar` (the same setting used for country names), e.g. `يجب أن يبدأ رقم الهاتف بـ 1`. Also available via `defaultPhoneValidationMessage(..., locale: 'ar')`, `PhoneValidation.messageFor(..., locale:)` and `CountryModel.validatePhoneNumber(number, locale: 'ar')`. A custom `validationMessageBuilder` still takes precedence.
+- New helpers: `PhoneValidation.validatePrefix`, `PhoneValidation.validateBasic` (empty, prefix, length) and `joinWithOr` (with `or` / `separator` for localized lists). `CountryModel.validateNationalDigitsIssue` / `validatePhoneNumber` now include the prefix check.
 - **Heads-up:** `PhoneValidationIssue` has two new values. An exhaustive `switch` in a custom `validationMessageBuilder` must handle them, or fall back to `defaultPhoneValidationMessage`.
 
 ## 0.6.1
