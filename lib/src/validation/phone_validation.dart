@@ -11,6 +11,14 @@ enum PhoneValidationIssue {
   /// Digit count is outside this country's [CountryModel.minLength] / [CountryModel.maxLength].
   lengthOutOfRange,
 
+  /// Number starts with `0` (e.g. a local trunk prefix like `010…` in Egypt) but this
+  /// country's [CountryModel.validPrefixes] don't allow a leading zero.
+  startsWithZero,
+
+  /// Number doesn't start with any of this country's [CountryModel.validPrefixes]
+  /// (e.g. Egypt mobiles must start with `10`, `11`, `12` or `15`).
+  invalidPrefix,
+
   /// National number failed [phone_numbers_parser] pattern checks (strict mode).
   invalidNationalNumber,
 }
@@ -18,10 +26,7 @@ enum PhoneValidationIssue {
 /// Carries country and input for localized [PhoneValidationIssue] messages.
 class PhoneValidationContext {
   /// Creates validation context.
-  const PhoneValidationContext({
-    required this.country,
-    required this.nationalDigits,
-  });
+  const PhoneValidationContext({required this.country, required this.nationalDigits});
 
   /// Selected country (dial code / ISO metadata).
   final CountryModel country;
@@ -31,27 +36,35 @@ class PhoneValidationContext {
 }
 
 /// Default English messages for [PhoneValidationIssue]. Pass a custom message builder on the phone field to localize.
-String defaultPhoneValidationMessage(
-  PhoneValidationIssue issue,
-  PhoneValidationContext ctx,
-) {
+String defaultPhoneValidationMessage(PhoneValidationIssue issue, PhoneValidationContext ctx) {
   switch (issue) {
     case PhoneValidationIssue.empty:
       return 'Phone number is required';
     case PhoneValidationIssue.lengthOutOfRange:
-      return 'Phone number must be between ${ctx.country.minLength} and ${ctx.country.maxLength} digits';
+      final min = ctx.country.minLength;
+      final max = ctx.country.maxLength;
+      if (min == max) return 'Phone number must be $min digits';
+      return 'Phone number must be between $min and $max digits';
+    case PhoneValidationIssue.startsWithZero:
+      return 'Phone number should not start with 0';
+    case PhoneValidationIssue.invalidPrefix:
+      return 'Phone number must start with ${joinWithOr(ctx.country.validPrefixes ?? const [])}';
     case PhoneValidationIssue.invalidNationalNumber:
       return 'Phone number is not valid for this country';
   }
 }
 
+/// Joins [items] as `a, b, c or d` (used for allowed-prefix messages).
+String joinWithOr(List<String> items, {String or = 'or'}) {
+  if (items.isEmpty) return '';
+  if (items.length == 1) return items.first;
+  return '${items.sublist(0, items.length - 1).join(', ')} $or ${items.last}';
+}
+
 /// Shared validation helpers for national (in-country) digit strings.
 abstract final class PhoneValidation {
   /// Length-only check (same rules as pre-strict [CountryModel.validatePhoneNumber]).
-  static PhoneValidationIssue? validateLengthOnly(
-    CountryModel country,
-    String nationalDigits,
-  ) {
+  static PhoneValidationIssue? validateLengthOnly(CountryModel country, String nationalDigits) {
     if (nationalDigits.isEmpty) return PhoneValidationIssue.empty;
     if (nationalDigits.length < country.minLength || nationalDigits.length > country.maxLength) {
       return PhoneValidationIssue.lengthOutOfRange;
@@ -59,14 +72,38 @@ abstract final class PhoneValidation {
     return null;
   }
 
-  /// Length check, then optional strict pattern validation.
+  /// Checks [nationalDigits] against [CountryModel.validPrefixes].
+  ///
+  /// Returns `null` when the country defines no prefixes, when [nationalDigits] is empty,
+  /// or when the input is a partial match (e.g. `1` while typing toward `10`).
+  static PhoneValidationIssue? validatePrefix(CountryModel country, String nationalDigits) {
+    final prefixes = country.validPrefixes;
+    if (prefixes == null || prefixes.isEmpty || nationalDigits.isEmpty) return null;
+    final matches = prefixes.any((p) => nationalDigits.startsWith(p) || p.startsWith(nationalDigits));
+    if (matches) return null;
+    if (nationalDigits.startsWith('0') && !prefixes.any((p) => p.startsWith('0'))) {
+      return PhoneValidationIssue.startsWithZero;
+    }
+    return PhoneValidationIssue.invalidPrefix;
+  }
+
+  /// Empty check, prefix check ([CountryModel.validPrefixes]), then length check.
+  ///
+  /// Prefix runs before length so the user learns *why* a number is wrong as soon
+  /// as the first wrong digit is typed.
+  static PhoneValidationIssue? validateBasic(CountryModel country, String nationalDigits) {
+    if (nationalDigits.isEmpty) return PhoneValidationIssue.empty;
+    return validatePrefix(country, nationalDigits) ?? validateLengthOnly(country, nationalDigits);
+  }
+
+  /// [validateBasic] (empty, prefix, length), then optional strict pattern validation.
   static PhoneValidationIssue? validateNationalNumber({
     required CountryModel country,
     required String nationalDigits,
     bool strict = false,
   }) {
-    final lengthIssue = validateLengthOnly(country, nationalDigits);
-    if (lengthIssue != null) return lengthIssue;
+    final basicIssue = validateBasic(country, nationalDigits);
+    if (basicIssue != null) return basicIssue;
     if (strict && !StrictPhoneValidator.isValidNational(country, nationalDigits)) {
       return PhoneValidationIssue.invalidNationalNumber;
     }

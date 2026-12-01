@@ -64,6 +64,7 @@ class CountriesData {
       minLength: 10,
       maxLength: 10,
       exampleNumber: '1001234567',
+      validPrefixes: ['10', '11', '12', '15'],
     ),
     CountryModel(
       nameEn: 'Saudi Arabia',
@@ -74,6 +75,7 @@ class CountriesData {
       minLength: 9,
       maxLength: 9,
       exampleNumber: '512345678',
+      validPrefixes: ['5'],
     ),
     CountryModel(
       nameEn: 'United Arab Emirates',
@@ -84,6 +86,7 @@ class CountriesData {
       minLength: 9,
       maxLength: 9,
       exampleNumber: '501234567',
+      validPrefixes: ['50', '52', '54', '55', '56', '58'],
     ),
     CountryModel(
       nameEn: 'Kuwait',
@@ -134,6 +137,7 @@ class CountriesData {
       minLength: 9,
       maxLength: 9,
       exampleNumber: '790123456',
+      validPrefixes: ['77', '78', '79'],
     ),
     CountryModel(
       nameEn: 'Lebanon',
@@ -154,6 +158,7 @@ class CountriesData {
       minLength: 10,
       maxLength: 10,
       exampleNumber: '7901234567',
+      validPrefixes: ['75', '77', '78', '79'],
     ),
 
     // ── Other Countries (alphabetical by English name) ──────────────────────────────────────────────

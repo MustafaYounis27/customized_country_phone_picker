@@ -1,3 +1,12 @@
+## 0.7.0
+
+- **Clearer length message:** when a country's `minLength == maxLength`, the error reads `Phone number must be 10 digits` instead of `between 10 and 10 digits`.
+- **Prefix validation:** new optional `CountryModel.validPrefixes` (allowed leading digits of the national number). Built in for Egypt (`10, 11, 12, 15`), Saudi Arabia (`5`), UAE (`50, 52, 54, 55, 56, 58`), Jordan (`77, 78, 79`) and Iraq (`75, 77, 78, 79`). Runs before the length check and does not need strict mode, so the user sees *why* a number is wrong:
+  - `PhoneValidationIssue.startsWithZero`: `Phone number should not start with 0`
+  - `PhoneValidationIssue.invalidPrefix`: `Phone number must start with 10, 11, 12 or 15`
+- New helpers: `PhoneValidation.validatePrefix`, `PhoneValidation.validateBasic` (empty, prefix, length) and `joinWithOr`. `CountryModel.validateNationalDigitsIssue` / `validatePhoneNumber` now include the prefix check.
+- **Heads-up:** `PhoneValidationIssue` has two new values. An exhaustive `switch` in a custom `validationMessageBuilder` must handle them, or fall back to `defaultPhoneValidationMessage`.
+
 ## 0.6.1
 
 - **Fix max-length typing:** when typing digit-by-digit, input stops at the country's `maxLength` instead of truncating leading digits. Truncation from the start applies **only on paste** (multi-character insert or bulk change).
