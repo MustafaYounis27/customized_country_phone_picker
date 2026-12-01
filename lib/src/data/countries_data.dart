@@ -64,7 +64,7 @@ class CountriesData {
       minLength: 10,
       maxLength: 10,
       exampleNumber: '1001234567',
-      validPrefixes: ['10', '11', '12', '15'],
+      validPrefixes: ['1'],
     ),
     CountryModel(
       nameEn: 'Saudi Arabia',
@@ -86,7 +86,7 @@ class CountriesData {
       minLength: 9,
       maxLength: 9,
       exampleNumber: '501234567',
-      validPrefixes: ['50', '52', '54', '55', '56', '58'],
+      validPrefixes: ['5'],
     ),
     CountryModel(
       nameEn: 'Kuwait',
@@ -97,6 +97,7 @@ class CountriesData {
       minLength: 8,
       maxLength: 8,
       exampleNumber: '50012345',
+      validPrefixes: ['4', '5', '6', '9'],
     ),
     CountryModel(
       nameEn: 'Bahrain',
@@ -107,6 +108,7 @@ class CountriesData {
       minLength: 8,
       maxLength: 8,
       exampleNumber: '36001234',
+      validPrefixes: ['3', '6'],
     ),
     CountryModel(
       nameEn: 'Oman',
@@ -117,6 +119,7 @@ class CountriesData {
       minLength: 8,
       maxLength: 8,
       exampleNumber: '92123456',
+      validPrefixes: ['7', '9'],
     ),
     CountryModel(
       nameEn: 'Qatar',
@@ -127,6 +130,7 @@ class CountriesData {
       minLength: 8,
       maxLength: 8,
       exampleNumber: '33123456',
+      validPrefixes: ['3', '5', '6', '7'],
     ),
     CountryModel(
       nameEn: 'Jordan',
@@ -137,7 +141,7 @@ class CountriesData {
       minLength: 9,
       maxLength: 9,
       exampleNumber: '790123456',
-      validPrefixes: ['77', '78', '79'],
+      validPrefixes: ['7'],
     ),
     CountryModel(
       nameEn: 'Lebanon',
@@ -148,6 +152,7 @@ class CountriesData {
       minLength: 7,
       maxLength: 8,
       exampleNumber: '71123456',
+      validPrefixes: ['3', '7', '8'],
     ),
     CountryModel(
       nameEn: 'Iraq',
@@ -158,7 +163,7 @@ class CountriesData {
       minLength: 10,
       maxLength: 10,
       exampleNumber: '7901234567',
-      validPrefixes: ['75', '77', '78', '79'],
+      validPrefixes: ['7'],
     ),
 
     // ── Other Countries (alphabetical by English name) ──────────────────────────────────────────────

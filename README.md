@@ -182,12 +182,12 @@ When pasted digits exceed the country's `maxLength`, the field keeps the **last*
 
 Use `autovalidateMode` with an optional `validationMessageBuilder` to localize errors with your `AppLocalizations`. Enable `useStrictPhoneValidation` for [phone_numbers_parser](https://pub.dev/packages/phone_numbers_parser) pattern checks after length validation.
 
-Errors explain **why** a number is invalid. When a country's min and max length are equal, the message is `Phone number must be 10 digits`. Countries with `validPrefixes` (built in for EG, SA, AE, JO, IQ) report a wrong start before the length:
+Errors explain **why** a number is invalid. When a country's min and max length are equal, the message is `Phone number must be 10 digits`. Countries with `validPrefixes` report a wrong **first digit** before the length. This is built in for the priority countries (mobile ranges): EG `1`, SA `5`, AE `5`, KW `4/5/6/9`, BH `3/6`, OM `7/9`, QA `3/5/6/7`, JO `7`, LB `3/7/8`, IQ `7`.
 
 | Input (Egypt) | Issue | Default message |
 | --- | --- | --- |
 | `0100123456` | `startsWithZero` | Phone number should not start with 0 |
-| `2001234567` | `invalidPrefix` | Phone number must start with 10, 11, 12 or 15 |
+| `2001234567` | `invalidPrefix` | Phone number must start with 1 |
 | `100` | `lengthOutOfRange` | Phone number must be 10 digits |
 
 Add or override prefixes for any country with `CountryModel(..., validPrefixes: ['5'])` in your own `countries` list.

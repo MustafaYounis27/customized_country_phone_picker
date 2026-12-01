@@ -29,8 +29,8 @@ class CountryModel {
   /// An optional example phone number shown as a hint in the input field.
   final String? exampleNumber;
 
-  /// Allowed leading digits of the national number (no trunk `0`), e.g. `['10', '11', '12', '15']`
-  /// for Egyptian mobiles. When set, numbers that don't start with one of these fail with
+  /// Allowed leading digits of the national number (no trunk `0`), e.g. `['1']` for Egyptian
+  /// mobiles or `['4', '5', '6', '9']` for Kuwait. Built-in data checks the first digit only. When set, numbers that don't start with one of these fail with
   /// [PhoneValidationIssue.startsWithZero] or [PhoneValidationIssue.invalidPrefix].
   /// `null` (the default) skips the prefix check.
   final List<String>? validPrefixes;

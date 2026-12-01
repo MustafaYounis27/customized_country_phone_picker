@@ -16,7 +16,7 @@ enum PhoneValidationIssue {
   startsWithZero,
 
   /// Number doesn't start with any of this country's [CountryModel.validPrefixes]
-  /// (e.g. Egypt mobiles must start with `10`, `11`, `12` or `15`).
+  /// (e.g. Egypt mobiles must start with `1`, Saudi mobiles with `5`).
   invalidPrefix,
 
   /// National number failed [phone_numbers_parser] pattern checks (strict mode).
@@ -75,7 +75,7 @@ abstract final class PhoneValidation {
   /// Checks [nationalDigits] against [CountryModel.validPrefixes].
   ///
   /// Returns `null` when the country defines no prefixes, when [nationalDigits] is empty,
-  /// or when the input is a partial match (e.g. `1` while typing toward `10`).
+  /// or when the input is a partial match of a multi-digit prefix.
   static PhoneValidationIssue? validatePrefix(CountryModel country, String nationalDigits) {
     final prefixes = country.validPrefixes;
     if (prefixes == null || prefixes.isEmpty || nationalDigits.isEmpty) return null;
