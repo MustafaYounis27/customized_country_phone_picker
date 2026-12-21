@@ -34,7 +34,7 @@ class CountryListTile extends StatelessWidget {
             Text(country.flag, style: TextStyle(fontSize: flagSize)),
             const SizedBox(width: 12),
             Expanded(child: Text(country.getName(locale), style: nameStyle, overflow: TextOverflow.ellipsis)),
-            Text(country.dialCode, style: dialStyle),
+            Text(country.dialCode, style: dialStyle, textDirection: TextDirection.ltr),
             if (isSelected) ...[const SizedBox(width: 8), Icon(Icons.check, size: 18, color: checkColor)],
           ],
         ),

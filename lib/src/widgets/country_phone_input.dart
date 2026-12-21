@@ -9,6 +9,7 @@ import '../theme/country_phone_input_layout.dart';
 import '../theme/country_phone_picker_theme.dart';
 import '../theme/country_picker_search_decoration.dart';
 import '../theme/country_picker_presentation.dart';
+import '../theme/locale_text_direction.dart';
 import '../theme/dial_code_display.dart';
 import '../theme/phone_field_decoration.dart';
 import '../validation/phone_validation.dart';
@@ -58,6 +59,7 @@ class CountryPhoneInput extends StatefulWidget {
     this.validationMessageBuilder,
     this.detectCountryOnPaste = true,
     this.pasteAmbiguityPolicy = PasteAmbiguityPolicy.preferCurrentCountry,
+    this.textDirection,
   });
 
   /// Controller for the phone number text field.
@@ -143,6 +145,12 @@ class CountryPhoneInput extends StatefulWidget {
 
   /// How to choose a country when several share the same dial prefix (e.g. +1).
   final PasteAmbiguityPolicy pasteAmbiguityPolicy;
+
+  /// Forces the layout direction of the input and the country picker.
+  ///
+  /// When `null`, the direction follows [locale]: right-to-left for Arabic (and other RTL
+  /// languages, see [textDirectionForLocale]), left-to-right otherwise.
+  final TextDirection? textDirection;
 
   @override
   State<CountryPhoneInput> createState() => _CountryPhoneInputState();
@@ -285,6 +293,8 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
   CountryIdentifierDisplay get _countryIdentifierDisplay =>
       widget.countryIdentifierDisplay ?? widget.theme?.countryIdentifierDisplay ?? CountryIdentifierDisplay.flag;
 
+  TextDirection get _textDirection => widget.textDirection ?? textDirectionForLocale(widget.locale);
+
   bool get _isInlinePrefix => _layout == CountryPhoneInputLayout.inlinePrefix;
 
   CountryBoxDecoration get _boxDeco =>
@@ -308,6 +318,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
         countries: widget.countries,
         priorityCountryCodes: widget.priorityCountryCodes,
         theme: _pickerTheme,
+        textDirection: _textDirection,
       );
     }
     return CountryPickerBottomSheet.show(
@@ -317,6 +328,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
       countries: widget.countries,
       priorityCountryCodes: widget.priorityCountryCodes,
       theme: _pickerTheme,
+      textDirection: _textDirection,
     );
   }
 
@@ -340,31 +352,34 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IntrinsicHeight(
-          child:
-              _isInlinePrefix
-                  ? _buildPhoneField(colorScheme, textTheme)
-                  : Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _buildCountryBox(colorScheme, textTheme),
-                      SizedBox(width: _fieldDeco.gapWithCountryBox),
-                      Expanded(child: _buildPhoneField(colorScheme, textTheme)),
-                    ],
-                  ),
-        ),
-        if (_effectiveErrorText != null) ...[
-          const SizedBox(height: 4),
-          Text(
-            _effectiveErrorText!,
-            style: textTheme.bodySmall?.copyWith(color: colorScheme.error) ?? TextStyle(fontSize: 12, color: colorScheme.error),
+    return Directionality(
+      textDirection: _textDirection,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IntrinsicHeight(
+            child:
+                _isInlinePrefix
+                    ? _buildPhoneField(colorScheme, textTheme)
+                    : Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _buildCountryBox(colorScheme, textTheme),
+                        SizedBox(width: _fieldDeco.gapWithCountryBox),
+                        Expanded(child: _buildPhoneField(colorScheme, textTheme)),
+                      ],
+                    ),
           ),
+          if (_effectiveErrorText != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              _effectiveErrorText!,
+              style: textTheme.bodySmall?.copyWith(color: colorScheme.error) ?? TextStyle(fontSize: 12, color: colorScheme.error),
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 
@@ -401,7 +416,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
             _buildCountryIdentifier(colorScheme, textTheme, boxDeco),
             SizedBox(width: boxDeco.spacing),
           ],
-          Text('(${_selectedCountry.dialCode})', style: labelStyle),
+          Text('(${_selectedCountry.dialCode})', style: labelStyle, textDirection: TextDirection.ltr),
           if (boxDeco.showArrow) ...[SizedBox(width: boxDeco.spacing), Icon(boxDeco.arrowIcon, size: boxDeco.arrowSize, color: arrowColor)],
           SizedBox(width: fieldDeco.prefixSpacing),
         ],
@@ -437,6 +452,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
               if (_dialCodeDisplay == DialCodeDisplay.inBox) ...[
                 Text(
                   _selectedCountry.dialCode,
+                  textDirection: TextDirection.ltr,
                   style:
                       deco.dialCodeStyle ?? textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface) ?? const TextStyle(fontSize: 14),
                 ),
@@ -503,7 +519,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
             children: [
               if (_isInlinePrefix) _buildInlineCountryPrefix(colorScheme, textTheme),
               if (!_isInlinePrefix && _dialCodeDisplay == DialCodeDisplay.inField) ...[
-                Text(_selectedCountry.dialCode, style: prefixStyle),
+                Text(_selectedCountry.dialCode, style: prefixStyle, textDirection: TextDirection.ltr),
                 SizedBox(width: deco.prefixSpacing),
               ],
               Expanded(
