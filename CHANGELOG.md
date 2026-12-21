@@ -1,3 +1,7 @@
+## 0.8.1
+
+- README: screenshots retaken from the example app on an iOS simulator, matching the current example (inline prefix on the signup screen, new tabs). The RTL section now shows real English / Arabic screenshots instead of test renders.
+
 ## 0.8.0
 
 - **Layout direction:** new `CountryPhoneInput.textDirection`. When `null`, the input and the country picker are laid out from `locale`: right-to-left for `ar` (and other RTL languages), left-to-right otherwise. When set, it forces that direction regardless of `locale`. `CountryPickerBottomSheet.show` and `CountryPickerDialog.show` take the same `textDirection` parameter.

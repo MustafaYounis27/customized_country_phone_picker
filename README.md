@@ -33,7 +33,7 @@ Customizable Flutter phone input with a country list in a **bottom sheet** or **
 
 ```yaml
 dependencies:
-  customized_country_phone_picker: ^0.8.0
+  customized_country_phone_picker: ^0.8.1
 ```
 
 ## Quick Start
@@ -215,7 +215,7 @@ The input and its country picker are laid out from `locale`: right-to-left for `
 
 | `locale: 'en'` | `locale: 'ar'` | `locale: 'ar'` picker |
 | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/test/goldens/images/1_input_en.png" width="240"/> | <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/test/goldens/images/2_input_ar.png" width="240"/> | <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/test/goldens/images/3_sheet_ar.png" width="240"/> |
+| <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/example/images/rtl_input_en.png" alt="English input, left-to-right" width="240"/> | <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/example/images/rtl_input_ar.png" alt="Arabic input, right-to-left" width="240"/> | <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/example/images/rtl_sheet_ar.png" alt="Arabic country picker, right-to-left" width="240"/> |
 
 ```dart
 // RTL, Arabic names, messages and search hint (بحث)
@@ -252,7 +252,7 @@ cd example
 flutter run
 ```
 
-Tabs: **Hero** (inline prefix signup), **Inline** (flag vs ISO code), **Dial Modes**, **Country Box**, **Phone Field**, **Picker**, **Themed Search**.
+Tabs: **Hero** (inline prefix signup), **Inline** (flag vs ISO code), **Dial Modes**, **Country Box**, **Phone Field**, **Picker**, **Themed Search**, **Validation** (English / Arabic messages and RTL).
 
 ## License
 
