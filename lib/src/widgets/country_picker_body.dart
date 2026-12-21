@@ -53,6 +53,8 @@ class _CountryPickerBodyState extends State<CountryPickerBody> {
     super.dispose();
   }
 
+  bool get _isArabic => widget.locale.startsWith('ar');
+
   void _clearSearch() {
     _searchController.clear();
     _notifier.search('');
@@ -64,7 +66,7 @@ class _CountryPickerBodyState extends State<CountryPickerBody> {
     if (deco.showClearButton && _searchController.text.isNotEmpty) {
       trailing.add(
         IconButton(
-          tooltip: deco.clearButtonTooltip ?? 'Clear',
+          tooltip: deco.clearButtonTooltip ?? (_isArabic ? 'مسح' : 'Clear'),
           onPressed: _clearSearch,
           icon: deco.clearButton ?? Icon(deco.clearIcon, color: deco.clearIconColor ?? Theme.of(context).colorScheme.onSurfaceVariant),
         ),
@@ -83,7 +85,7 @@ class _CountryPickerBodyState extends State<CountryPickerBody> {
 
     final handleColor = t?.sheetHandleColor ?? colorScheme.onSurfaceVariant.withValues(alpha: 0.4);
     final searchStyle = t?.sheetSearchStyle ?? textTheme.bodyMedium;
-    final searchHint = t?.sheetSearchHint ?? 'Search';
+    final searchHint = t?.sheetSearchHint ?? (_isArabic ? 'بحث' : 'Search');
     final dividerColor = t?.sheetDividerColor ?? colorScheme.outlineVariant;
 
     final sheetSearchOverride = t?.sheetSearchDecoration;

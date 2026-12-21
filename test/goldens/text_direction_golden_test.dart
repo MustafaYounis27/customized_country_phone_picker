@@ -103,7 +103,8 @@ void main() {
     addTearDown(egypt.dispose);
     addTearDown(kuwait.dispose);
 
-    bool boxOnRight() => tester.getCenter(find.byIcon(Icons.keyboard_arrow_down).first).dx > tester.getCenter(find.byType(TextField).first).dx;
+    bool boxOnRight() =>
+        tester.getCenter(find.byIcon(Icons.keyboard_arrow_down).first).dx > tester.getCenter(find.byType(TextField).first).dx;
 
     // 1. English → LTR.
     await tester.pumpWidget(_Demo(locale: 'en', egypt: egypt, kuwait: kuwait));

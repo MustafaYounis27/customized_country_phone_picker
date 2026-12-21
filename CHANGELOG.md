@@ -3,6 +3,7 @@
 - **Layout direction:** new `CountryPhoneInput.textDirection`. When `null`, the input and the country picker are laid out from `locale`: right-to-left for `ar` (and other RTL languages), left-to-right otherwise. When set, it forces that direction regardless of `locale`. `CountryPickerBottomSheet.show` and `CountryPickerDialog.show` take the same `textDirection` parameter.
 - Dial codes (`+20`, `(+20)`) are always rendered left-to-right, so they don't flip to `20+` in RTL.
 - New helper `textDirectionForLocale(String locale)`.
+- **Arabic picker search:** the search hint is `بحث` and the clear button tooltip is `مسح` when `locale` is `ar`. A `sheetSearchHint` or `clearButtonTooltip` you set still takes precedence. `CountryPhonePickerThemeData.sheetSearchHint` is now `String?` (default `null`, meaning "from locale") instead of defaulting to `'Search'`.
 - **Heads-up:** the direction used to come from the surrounding `Directionality`. Now `locale` decides it, and `locale` defaults to `en`. An RTL app that doesn't pass `locale: 'ar'` (or `textDirection: TextDirection.rtl`) will now see an LTR input.
 - **Fix:** `CountryPhoneInput` re-validates when `locale` changes, so a visible error switches language immediately instead of on the next keystroke.
 - Example app: new **Validation** tab with an English / العربية toggle and tap-to-try sample numbers for Egypt and Kuwait.
