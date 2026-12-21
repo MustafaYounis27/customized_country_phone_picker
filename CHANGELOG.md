@@ -1,4 +1,4 @@
-## Unreleased
+## 0.8.0
 
 - **Layout direction:** new `CountryPhoneInput.textDirection`. When `null`, the input and the country picker are laid out from `locale`: right-to-left for `ar` (and other RTL languages), left-to-right otherwise. When set, it forces that direction regardless of `locale`. `CountryPickerBottomSheet.show` and `CountryPickerDialog.show` take the same `textDirection` parameter.
 - Dial codes (`+20`, `(+20)`) are always rendered left-to-right, so they don't flip to `20+` in RTL.

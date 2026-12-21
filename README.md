@@ -25,6 +25,7 @@ Customizable Flutter phone input with a country list in a **bottom sheet** or **
 - Phone number length validation per country; optional **strict** pattern validation (`useStrictPhoneValidation`, powered by [phone_numbers_parser](https://pub.dev/packages/phone_numbers_parser))
 - **Paste-to-detect** for international numbers (`+…` / `00…`, and long digit pastes with multi-digit country codes)
 - **Per-country max length** — typing stops at `maxLength`; pasted digits that exceed the limit keep the trailing digits (drops from the start)
+- **RTL from locale**: `locale: 'ar'` lays out the input and picker right-to-left; `textDirection` forces a direction
 - **Autovalidate** with localizable messages (`autovalidateMode`, `validationMessageBuilder`, `PhoneValidationIssue`)
 - Dependency: [phone_numbers_parser](https://pub.dev/packages/phone_numbers_parser) (Flutter SDK + this package)
 
@@ -32,7 +33,7 @@ Customizable Flutter phone input with a country list in a **bottom sheet** or **
 
 ```yaml
 dependencies:
-  customized_country_phone_picker: ^0.6.1
+  customized_country_phone_picker: ^0.8.0
 ```
 
 ## Quick Start
@@ -208,13 +209,31 @@ CountryPhoneInput(
 )
 ```
 
+## Layout direction (RTL)
+
+The input and its country picker are laid out from `locale`: right-to-left for `ar` (and other RTL languages), left-to-right otherwise. Pass `textDirection` to force a direction regardless of `locale`. Dial codes such as `+20` always read left-to-right.
+
+| `locale: 'en'` | `locale: 'ar'` | `locale: 'ar'` picker |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/test/goldens/images/1_input_en.png" width="240"/> | <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/test/goldens/images/2_input_ar.png" width="240"/> | <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/test/goldens/images/3_sheet_ar.png" width="240"/> |
+
+```dart
+// RTL, Arabic names, messages and search hint (بحث)
+CountryPhoneInput(controller: ctrl, onCountryChanged: (c) {}, locale: 'ar')
+
+// Arabic text, forced LTR layout
+CountryPhoneInput(controller: ctrl, onCountryChanged: (c) {}, locale: 'ar', textDirection: TextDirection.ltr)
+```
+
+> **Upgrading from 0.7.x:** the direction used to come from the surrounding `Directionality`. An RTL app that doesn't pass `locale: 'ar'` (or `textDirection: TextDirection.rtl`) now gets an LTR input.
+
 ## Standalone picker
 
 ```dart
 final country = await CountryPickerBottomSheet.show(
   context,
   selectedIsoCode: 'EG',
-  locale: 'ar',
+  locale: 'ar', // RTL; pass textDirection to override
 );
 
 final countryFromDialog = await CountryPickerDialog.show(
