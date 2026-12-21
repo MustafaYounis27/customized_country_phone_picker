@@ -11,5 +11,9 @@ dependencies:
   customized_country_phone_picker:
     path: ../
 
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
 flutter:
   uses-material-design: true

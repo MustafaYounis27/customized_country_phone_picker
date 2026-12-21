@@ -32,6 +32,7 @@ class CountryPickerSearchDecoration {
   final Widget? clearButton;
 
   /// Tooltip for the clear [IconButton]. Ignored when [clearButton] implements its own semantics.
+  /// Tooltip for the clear button. When `null`, `Clear` (or `مسح` when the locale is Arabic).
   final String? clearButtonTooltip;
 
   final TextStyle? hintStyle;

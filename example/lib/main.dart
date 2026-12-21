@@ -8,6 +8,7 @@ import 'screens/phone_field_presets_screen.dart';
 import 'screens/picker_presentation_screen.dart';
 import 'screens/themed_search_screen.dart';
 import 'screens/inline_prefix_screen.dart';
+import 'screens/validation_screen.dart';
 
 void main() => runApp(const ExampleApp());
 
@@ -57,7 +58,7 @@ class RootScaffold extends StatefulWidget {
 class _RootScaffoldState extends State<RootScaffold> with TickerProviderStateMixin {
   late final TabController _tabController;
 
-  static const _tabs = <String>['Hero', 'Inline', 'Dial Modes', 'Country Box', 'Phone Field', 'Picker', 'Themed Search'];
+  static const _tabs = <String>['Hero', 'Inline', 'Dial Modes', 'Country Box', 'Phone Field', 'Picker', 'Themed Search', 'Validation'];
 
   @override
   void initState() {
@@ -113,6 +114,7 @@ class _RootScaffoldState extends State<RootScaffold> with TickerProviderStateMix
           PhoneFieldPresetsScreen(),
           PickerPresentationScreen(),
           ThemedSearchScreen(),
+          ValidationScreen(),
         ],
       ),
     );

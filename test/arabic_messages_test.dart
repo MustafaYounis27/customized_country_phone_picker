@@ -66,4 +66,63 @@ void main() {
     await tester.pump();
     expect(find.text('يجب أن يبدأ رقم الهاتف بـ 1'), findsOneWidget);
   });
+
+  testWidgets('switching locale re-renders the current error', (tester) async {
+    final controller = TextEditingController(text: '2');
+    Widget build(String locale) => MaterialApp(
+      home: Scaffold(
+        body: CountryPhoneInput(
+          controller: controller,
+          onCountryChanged: (_) {},
+          locale: locale,
+          autovalidateMode: AutovalidateMode.always,
+        ),
+      ),
+    );
+    await tester.pumpWidget(build('en'));
+    await tester.pump();
+    expect(find.text('Phone number must start with 1'), findsOneWidget);
+
+    await tester.pumpWidget(build('ar'));
+    await tester.pump();
+    expect(find.text('يجب أن يبدأ رقم الهاتف بـ 1'), findsOneWidget);
+  });
+
+  group('picker search hint', () {
+    Future<void> openSheet(WidgetTester tester, String locale, {CountryPhonePickerThemeData? theme}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: CountryPhoneInput(controller: TextEditingController(), onCountryChanged: (_) {}, locale: locale, theme: theme),
+          ),
+        ),
+      );
+      await tester.tap(find.byIcon(Icons.keyboard_arrow_down));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('is Arabic when locale is ar', (tester) async {
+      await openSheet(tester, 'ar');
+      expect(find.text('بحث'), findsOneWidget);
+      expect(find.text('Search'), findsNothing);
+    });
+
+    testWidgets('is English when locale is en', (tester) async {
+      await openSheet(tester, 'en');
+      expect(find.text('Search'), findsOneWidget);
+    });
+
+    testWidgets('a custom sheetSearchHint wins over the locale', (tester) async {
+      await openSheet(tester, 'ar', theme: const CountryPhonePickerThemeData(sheetSearchHint: 'ابحث عن دولة'));
+      expect(find.text('ابحث عن دولة'), findsOneWidget);
+      expect(find.text('بحث'), findsNothing);
+    });
+
+    testWidgets('clear button tooltip is Arabic when locale is ar', (tester) async {
+      await openSheet(tester, 'ar');
+      await tester.enterText(find.byType(TextField).last, 'م');
+      await tester.pump();
+      expect(find.byTooltip('مسح'), findsOneWidget);
+    });
+  });
 }

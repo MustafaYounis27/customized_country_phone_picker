@@ -20,7 +20,9 @@ class CountryPhonePickerThemeData {
   final double sheetTopRadius;
   final Color? sheetHandleColor;
   final TextStyle? sheetSearchStyle;
-  final String sheetSearchHint;
+
+  /// Hint for the picker search field. When `null`, `Search` (or `بحث` when the locale is Arabic).
+  final String? sheetSearchHint;
   final Color? sheetDividerColor;
   final InputDecoration? sheetSearchDecoration;
   final CountryPickerSearchDecoration? searchFieldDecoration;
@@ -40,7 +42,7 @@ class CountryPhonePickerThemeData {
     this.sheetTopRadius = 24,
     this.sheetHandleColor,
     this.sheetSearchStyle,
-    this.sheetSearchHint = 'Search',
+    this.sheetSearchHint,
     this.sheetDividerColor,
     this.sheetSearchDecoration,
     this.searchFieldDecoration,
