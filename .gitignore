@@ -15,3 +15,6 @@ Thumbs.db
 
 # Docs
 docs/
+
+# FVM Version Cache
+.fvm/
