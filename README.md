@@ -6,7 +6,7 @@
 Customizable Flutter phone input with a country list in a **bottom sheet** or **dialog**, bilingual names (English & Arabic), validation, dial-code display modes, **inline country prefix**, and **themed picker search** (prefix/suffix widgets and clear control).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/example/images/hero_light.png" alt="Signup form using CountryPhoneInput" width="320"/>
+  <img src="https://raw.githubusercontent.com/theaddresstech/customized_country_phone_picker/main/example/images/hero_light.png" alt="Signup form using CountryPhoneInput" width="320"/>
 </p>
 
 ## Features
@@ -78,7 +78,7 @@ theme: CountryPhonePickerThemeData(
 
 ## Dial Code Display Modes
 
-<img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/example/images/dial_modes_light.png" alt="Dial code display variants: in field, in box, hidden" width="320"/>
+<img src="https://raw.githubusercontent.com/theaddresstech/customized_country_phone_picker/main/example/images/dial_modes_light.png" alt="Dial code display variants: in field, in box, hidden" width="320"/>
 
 ```dart
 // Default: dial code as prefix in the text field
@@ -107,7 +107,7 @@ CountryPhoneInput(
 
 ## Country Box Presets
 
-<img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/example/images/country_box_presets_light.png" alt="Country box presets: pill, outlined, flat" width="320"/>
+<img src="https://raw.githubusercontent.com/theaddresstech/customized_country_phone_picker/main/example/images/country_box_presets_light.png" alt="Country box presets: pill, outlined, flat" width="320"/>
 
 ```dart
 CountryPhoneInput(controller: ctrl, countryBoxDecoration: const CountryBoxDecoration.pill(), onCountryChanged: (c) {})
@@ -138,7 +138,7 @@ Optional custom placeholder via `PhoneFieldDecoration.hintText` (defaults to the
 
 ## Picker presentation (sheet vs dialog)
 
-<img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/example/images/picker_presentation_dialog_light.png" alt="Country picker rendered as a dialog" width="320"/>
+<img src="https://raw.githubusercontent.com/theaddresstech/customized_country_phone_picker/main/example/images/picker_presentation_dialog_light.png" alt="Country picker rendered as a dialog" width="320"/>
 
 ```dart
 CountryPhoneInput(
@@ -150,7 +150,7 @@ CountryPhoneInput(
 
 ## Search field theming
 
-<img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/example/images/themed_search_open_dark.png" alt="Themed search field with custom prefix and border" width="320"/>
+<img src="https://raw.githubusercontent.com/theaddresstech/customized_country_phone_picker/main/example/images/themed_search_open_dark.png" alt="Themed search field with custom prefix and border" width="320"/>
 
 Use `CountryPhonePickerThemeData.searchFieldDecoration`, or pass `searchFieldDecoration` on `CountryPhoneInput` to override for that field only. For a full `InputDecoration`, set `sheetSearchDecoration` on the theme (it replaces the built-in search layout).
 
@@ -227,7 +227,7 @@ The input and its country picker are laid out from `locale`: right-to-left for `
 
 | `locale: 'en'` | `locale: 'ar'` | `locale: 'ar'` picker |
 | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/example/images/rtl_input_en.png" alt="English input, left-to-right" width="240"/> | <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/example/images/rtl_input_ar.png" alt="Arabic input, right-to-left" width="240"/> | <img src="https://raw.githubusercontent.com/MustafaYounis27/customized_country_phone_picker/main/example/images/rtl_sheet_ar.png" alt="Arabic country picker, right-to-left" width="240"/> |
+| <img src="https://raw.githubusercontent.com/theaddresstech/customized_country_phone_picker/main/example/images/rtl_input_en.png" alt="English input, left-to-right" width="240"/> | <img src="https://raw.githubusercontent.com/theaddresstech/customized_country_phone_picker/main/example/images/rtl_input_ar.png" alt="Arabic input, right-to-left" width="240"/> | <img src="https://raw.githubusercontent.com/theaddresstech/customized_country_phone_picker/main/example/images/rtl_sheet_ar.png" alt="Arabic country picker, right-to-left" width="240"/> |
 
 ```dart
 // RTL, Arabic names, messages and search hint (بحث)
