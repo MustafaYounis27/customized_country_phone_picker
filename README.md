@@ -34,7 +34,7 @@ Customizable Flutter phone input with a country list in a **bottom sheet** or **
 
 ```yaml
 dependencies:
-  customized_country_phone_picker: ^0.9.0
+  customized_country_phone_picker: ^0.9.1
 ```
 
 ## Quick Start
