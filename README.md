@@ -17,7 +17,7 @@ Customizable Flutter phone input with a country list in a **bottom sheet** or **
 - **Inline country prefix** — embed the country selector inside the phone field (`CountryPhoneInputLayout.inlinePrefix`)
 - **Flag or ISO code** in the country selector (`CountryIdentifierDisplay.flag` / `isoCode`, e.g. `EG`)
 - Three dial code display modes: `inField`, `inBox`, `hidden`
-- Country box presets: `pill`, `outlined`, `flat`
+- Country box presets: `pill`, `outlined`, `flat`, with the arrow leading or trailing (`CountryArrowPosition`)
 - Phone field presets: `bordered`, `filled`, `underline`
 - Full theme customization via `CountryPhonePickerThemeData` (includes `copyWith`)
 - Theme-aware defaults (reads from your app's Material `ThemeData`)
@@ -113,6 +113,17 @@ CountryPhoneInput(
 CountryPhoneInput(controller: ctrl, countryBoxDecoration: const CountryBoxDecoration.pill(), onCountryChanged: (c) {})
 CountryPhoneInput(controller: ctrl, countryBoxDecoration: const CountryBoxDecoration.outlined(), onCountryChanged: (c) {})
 CountryPhoneInput(controller: ctrl, countryBoxDecoration: const CountryBoxDecoration.flat(), onCountryChanged: (c) {})
+```
+
+The arrow comes after the flag and dial code by default. Set `arrowPosition: CountryArrowPosition.leading` to put it first (`▾ 🇪🇬 +20`). It follows the text direction, so leading is on the right in RTL, and it applies to the inline prefix layout too.
+
+```dart
+CountryPhoneInput(
+  controller: ctrl,
+  dialCodeDisplay: DialCodeDisplay.inBox,
+  countryBoxDecoration: const CountryBoxDecoration.pill(arrowPosition: CountryArrowPosition.leading),
+  onCountryChanged: (c) {},
+)
 ```
 
 ## Phone Field Presets
