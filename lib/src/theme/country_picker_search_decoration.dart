@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Styling for the country picker search [TextField] (bottom sheet and dialog).

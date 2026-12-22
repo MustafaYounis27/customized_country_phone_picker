@@ -56,8 +56,7 @@ class CountryModel {
   /// Prefix + length validation result for national [digits] (no dial prefix).
   ///
   /// See [PhoneValidation.validateNationalNumber] for strict (pattern) checks.
-  PhoneValidationIssue? validateNationalDigitsIssue(String digits) =>
-      PhoneValidation.validateBasic(this, digits);
+  PhoneValidationIssue? validateNationalDigitsIssue(String digits) => PhoneValidation.validateBasic(this, digits);
 
   /// Validates a phone [number] against this country's prefix and length constraints.
   ///
@@ -67,11 +66,7 @@ class CountryModel {
   String? validatePhoneNumber(String number, {String locale = 'en'}) {
     final issue = validateNationalDigitsIssue(number);
     if (issue == null) return null;
-    return defaultPhoneValidationMessage(
-      issue,
-      PhoneValidationContext(country: this, nationalDigits: number),
-      locale: locale,
-    );
+    return defaultPhoneValidationMessage(issue, PhoneValidationContext(country: this, nationalDigits: number), locale: locale);
   }
 
   /// Returns the full international phone number by prepending [dialCode]
@@ -79,8 +74,7 @@ class CountryModel {
   String getFullNumber(String number) => '$dialCode$number';
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) || other is CountryModel && isoCode == other.isoCode;
+  bool operator ==(Object other) => identical(this, other) || other is CountryModel && isoCode == other.isoCode;
 
   @override
   int get hashCode => isoCode.hashCode;

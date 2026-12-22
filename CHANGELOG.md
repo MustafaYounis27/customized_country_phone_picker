@@ -1,3 +1,7 @@
+## 0.9.2
+
+- pub.dev score: silences the Flutter 3.47+ deprecation of `package:flutter/material.dart` in the package source, formats `country_model.dart`, and points `repository` at the `dev` branch so pub.dev can verify it. No API or behavior changes; still supports Flutter 3.7+.
+
 ## 0.9.1
 
 - Repository moved to [theaddresstech/customized_country_phone_picker](https://github.com/theaddresstech/customized_country_phone_picker). `homepage`, `repository`, `issue_tracker` and README image links now point there. No code changes.
