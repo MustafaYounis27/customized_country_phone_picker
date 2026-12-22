@@ -1,3 +1,8 @@
+## 0.9.0
+
+- **Arrow position:** new `CountryBoxDecoration.arrowPosition` (`CountryArrowPosition.leading` or `trailing`, default `trailing`). Leading puts the dropdown arrow before the flag / ISO code and dial code (`▾ 🇪🇬 +20`), in the country box and the inline prefix. It follows the text direction (leading is on the right in RTL). Available on all presets.
+- Example app: **Country Box** tab has a leading-arrow card.
+
 ## 0.8.2
 
 - **Autofill:** new `CountryPhoneInput.autofillHints`, passed to the phone text field (same as `TextField.autofillHints`, default empty). Use `[AutofillHints.telephoneNumberNational]` so the keyboard and password managers can fill the user's number, for example together with the password on a login form wrapped in an `AutofillGroup`.

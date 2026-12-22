@@ -24,6 +24,7 @@ export 'src/theme/dial_code_display.dart';
 export 'src/theme/country_phone_input_layout.dart';
 export 'src/theme/locale_text_direction.dart';
 export 'src/theme/country_identifier_display.dart';
+export 'src/theme/country_arrow_position.dart';
 export 'src/theme/country_box_decoration.dart';
 export 'src/theme/phone_field_decoration.dart';
 export 'src/theme/country_phone_picker_theme.dart';

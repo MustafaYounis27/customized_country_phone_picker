@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../data/countries_data.dart';
 import '../models/country_model.dart';
+import '../theme/country_arrow_position.dart';
 import '../theme/country_box_decoration.dart';
 import '../theme/country_identifier_display.dart';
 import '../theme/country_phone_input_layout.dart';
@@ -407,6 +408,11 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
     return deco.showFlag;
   }
 
+  /// [children] with a [spacing]-wide gap between each pair (none before the first or after the last).
+  static List<Widget> _joinWithSpacing(List<Widget> children, double spacing) => [
+    for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(width: spacing), children[i]],
+  ];
+
   Widget _buildInlineCountryPrefix(ColorScheme colorScheme, TextTheme textTheme) {
     final boxDeco = _boxDeco;
     final fieldDeco = _fieldDeco;
@@ -419,15 +425,28 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
       behavior: HitTestBehavior.opaque,
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          if (_shouldShowCountryIdentifier(boxDeco)) ...[
-            _buildCountryIdentifier(colorScheme, textTheme, boxDeco),
-            SizedBox(width: boxDeco.spacing),
-          ],
-          Text('(${_selectedCountry.dialCode})', style: labelStyle, textDirection: TextDirection.ltr),
-          if (boxDeco.showArrow) ...[SizedBox(width: boxDeco.spacing), Icon(boxDeco.arrowIcon, size: boxDeco.arrowSize, color: arrowColor)],
-          SizedBox(width: fieldDeco.prefixSpacing),
-        ],
+        children:
+            boxDeco.arrowPosition == CountryArrowPosition.leading
+                ? [
+                  ..._joinWithSpacing([
+                    if (boxDeco.showArrow) Icon(boxDeco.arrowIcon, size: boxDeco.arrowSize, color: arrowColor),
+                    if (_shouldShowCountryIdentifier(boxDeco)) _buildCountryIdentifier(colorScheme, textTheme, boxDeco),
+                    Text('(${_selectedCountry.dialCode})', style: labelStyle, textDirection: TextDirection.ltr),
+                  ], boxDeco.spacing),
+                  SizedBox(width: fieldDeco.prefixSpacing),
+                ]
+                : [
+                  if (_shouldShowCountryIdentifier(boxDeco)) ...[
+                    _buildCountryIdentifier(colorScheme, textTheme, boxDeco),
+                    SizedBox(width: boxDeco.spacing),
+                  ],
+                  Text('(${_selectedCountry.dialCode})', style: labelStyle, textDirection: TextDirection.ltr),
+                  if (boxDeco.showArrow) ...[
+                    SizedBox(width: boxDeco.spacing),
+                    Icon(boxDeco.arrowIcon, size: boxDeco.arrowSize, color: arrowColor),
+                  ],
+                  SizedBox(width: fieldDeco.prefixSpacing),
+                ],
       ),
     );
   }
@@ -439,6 +458,12 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
     final borderWidth = deco.borderWidth;
     final radius = deco.borderRadius ?? 12;
     final arrowColor = deco.arrowColor ?? colorScheme.onSurfaceVariant;
+    final arrow = Icon(deco.arrowIcon, size: deco.arrowSize, color: arrowColor);
+    final dialCode = Text(
+      _selectedCountry.dialCode,
+      textDirection: TextDirection.ltr,
+      style: deco.dialCodeStyle ?? textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface) ?? const TextStyle(fontSize: 14),
+    );
 
     return GestureDetector(
       onTap: widget.enabled ? _openPicker : null,
@@ -452,22 +477,21 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
         child: Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            children: [
-              if (_shouldShowCountryIdentifier(deco)) ...[
-                _buildCountryIdentifier(colorScheme, textTheme, deco),
-                SizedBox(width: deco.spacing),
-              ],
-              if (_dialCodeDisplay == DialCodeDisplay.inBox) ...[
-                Text(
-                  _selectedCountry.dialCode,
-                  textDirection: TextDirection.ltr,
-                  style:
-                      deco.dialCodeStyle ?? textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface) ?? const TextStyle(fontSize: 14),
-                ),
-                SizedBox(width: deco.spacing),
-              ],
-              if (deco.showArrow) Icon(deco.arrowIcon, size: deco.arrowSize, color: arrowColor),
-            ],
+            children:
+                deco.arrowPosition == CountryArrowPosition.leading
+                    ? _joinWithSpacing([
+                      if (deco.showArrow) arrow,
+                      if (_shouldShowCountryIdentifier(deco)) _buildCountryIdentifier(colorScheme, textTheme, deco),
+                      if (_dialCodeDisplay == DialCodeDisplay.inBox) dialCode,
+                    ], deco.spacing)
+                    : [
+                      if (_shouldShowCountryIdentifier(deco)) ...[
+                        _buildCountryIdentifier(colorScheme, textTheme, deco),
+                        SizedBox(width: deco.spacing),
+                      ],
+                      if (_dialCodeDisplay == DialCodeDisplay.inBox) ...[dialCode, SizedBox(width: deco.spacing)],
+                      if (deco.showArrow) arrow,
+                    ],
           ),
         ),
       ),

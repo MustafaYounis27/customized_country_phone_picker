@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'country_arrow_position.dart';
+
 /// Styling configuration for the country selector box.
 class CountryBoxDecoration {
   final Color? backgroundColor;
@@ -12,6 +14,11 @@ class CountryBoxDecoration {
   final Color? arrowColor;
   final IconData arrowIcon;
   final bool showArrow;
+
+  /// Whether the arrow comes before ([CountryArrowPosition.leading]) or after
+  /// ([CountryArrowPosition.trailing], the default) the flag and dial code. Follows the text direction.
+  final CountryArrowPosition arrowPosition;
+
   final bool showFlag;
   final TextStyle? dialCodeStyle;
   final double spacing;
@@ -27,6 +34,7 @@ class CountryBoxDecoration {
     this.arrowColor,
     this.arrowIcon = Icons.keyboard_arrow_down,
     this.showArrow = true,
+    this.arrowPosition = CountryArrowPosition.trailing,
     this.showFlag = true,
     this.dialCodeStyle,
     this.spacing = 4,
@@ -40,6 +48,7 @@ class CountryBoxDecoration {
     this.arrowColor,
     this.arrowIcon = Icons.keyboard_arrow_down,
     this.showArrow = true,
+    this.arrowPosition = CountryArrowPosition.trailing,
     this.showFlag = true,
     this.dialCodeStyle,
     this.spacing = 4,
@@ -58,6 +67,7 @@ class CountryBoxDecoration {
     this.arrowColor,
     this.arrowIcon = Icons.keyboard_arrow_down,
     this.showArrow = true,
+    this.arrowPosition = CountryArrowPosition.trailing,
     this.showFlag = true,
     this.dialCodeStyle,
     this.spacing = 4,
@@ -71,6 +81,7 @@ class CountryBoxDecoration {
     this.arrowColor,
     this.arrowIcon = Icons.keyboard_arrow_down,
     this.showArrow = false,
+    this.arrowPosition = CountryArrowPosition.trailing,
     this.showFlag = true,
     this.dialCodeStyle,
     this.spacing = 4,

@@ -17,6 +17,7 @@ class _CountryBoxPresetsScreenState extends State<CountryBoxPresetsScreen>
   final _pill = TextEditingController(text: '5123456789');
   final _outlined = TextEditingController(text: '5123456789');
   final _flat = TextEditingController(text: '5123456789');
+  final _leadingArrow = TextEditingController(text: '5123456789');
 
   @override
   bool get wantKeepAlive => true;
@@ -26,6 +27,7 @@ class _CountryBoxPresetsScreenState extends State<CountryBoxPresetsScreen>
     _pill.dispose();
     _outlined.dispose();
     _flat.dispose();
+    _leadingArrow.dispose();
     super.dispose();
   }
 
@@ -38,7 +40,7 @@ class _CountryBoxPresetsScreenState extends State<CountryBoxPresetsScreen>
         children: [
           const SectionHeader(
             title: 'Country box presets',
-            subtitle: 'Pill, outlined, or flat.',
+            subtitle: 'Pill, outlined, or flat, with the arrow trailing or leading.',
           ),
           const SizedBox(height: 16),
           DemoCard(
@@ -64,6 +66,16 @@ class _CountryBoxPresetsScreenState extends State<CountryBoxPresetsScreen>
             child: CountryPhoneInput(
               controller: _flat,
               countryBoxDecoration: const CountryBoxDecoration.flat(),
+              onCountryChanged: (_) {},
+            ),
+          ),
+          const SizedBox(height: 16),
+          DemoCard(
+            label: 'Leading arrow',
+            child: CountryPhoneInput(
+              controller: _leadingArrow,
+              dialCodeDisplay: DialCodeDisplay.inBox,
+              countryBoxDecoration: const CountryBoxDecoration.pill(arrowPosition: CountryArrowPosition.leading),
               onCountryChanged: (_) {},
             ),
           ),
