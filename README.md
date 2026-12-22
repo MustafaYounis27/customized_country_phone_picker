@@ -26,6 +26,7 @@ Customizable Flutter phone input with a country list in a **bottom sheet** or **
 - **Paste-to-detect** for international numbers (`+…` / `00…`, and long digit pastes with multi-digit country codes)
 - **Per-country max length** — typing stops at `maxLength`; pasted digits that exceed the limit keep the trailing digits (drops from the start)
 - **RTL from locale**: `locale: 'ar'` lays out the input and picker right-to-left; `textDirection` forces a direction
+- **Autofill** support (`autofillHints`) for the keyboard and password managers
 - **Autovalidate** with localizable messages (`autovalidateMode`, `validationMessageBuilder`, `PhoneValidationIssue`)
 - Dependency: [phone_numbers_parser](https://pub.dev/packages/phone_numbers_parser) (Flutter SDK + this package)
 
@@ -33,7 +34,7 @@ Customizable Flutter phone input with a country list in a **bottom sheet** or **
 
 ```yaml
 dependencies:
-  customized_country_phone_picker: ^0.8.1
+  customized_country_phone_picker: ^0.8.2
 ```
 
 ## Quick Start
@@ -226,6 +227,27 @@ CountryPhoneInput(controller: ctrl, onCountryChanged: (c) {}, locale: 'ar', text
 ```
 
 > **Upgrading from 0.7.x:** the direction used to come from the surrounding `Directionality`. An RTL app that doesn't pass `locale: 'ar'` (or `textDirection: TextDirection.rtl`) now gets an LTR input.
+
+## Autofill
+
+Pass `autofillHints` so iOS / Android autofill and password managers can fill the phone number. On a login form, wrap the phone and password fields in an `AutofillGroup` so a saved phone + password pair fills both at once.
+
+```dart
+AutofillGroup(
+  child: Column(
+    children: [
+      CountryPhoneInput(
+        controller: phoneController,
+        onCountryChanged: (c) {},
+        autofillHints: const [AutofillHints.telephoneNumberNational],
+      ),
+      TextField(obscureText: true, autofillHints: const [AutofillHints.password]),
+    ],
+  ),
+)
+```
+
+Use `telephoneNumberNational` (number without the country code), since the country is picked separately.
 
 ## Standalone picker
 

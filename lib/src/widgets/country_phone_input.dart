@@ -57,6 +57,7 @@ class CountryPhoneInput extends StatefulWidget {
     this.autovalidateMode = AutovalidateMode.disabled,
     this.useStrictPhoneValidation = false,
     this.validationMessageBuilder,
+    this.autofillHints = const <String>[],
     this.detectCountryOnPaste = true,
     this.pasteAmbiguityPolicy = PasteAmbiguityPolicy.preferCurrentCountry,
     this.textDirection,
@@ -145,6 +146,13 @@ class CountryPhoneInput extends StatefulWidget {
 
   /// How to choose a country when several share the same dial prefix (e.g. +1).
   final PasteAmbiguityPolicy pasteAmbiguityPolicy;
+
+  /// Autofill hints for the phone text field, same as [TextField.autofillHints].
+  ///
+  /// Pass `[AutofillHints.telephoneNumberNational]` so password managers and the keyboard can suggest
+  /// the user's number, or fill it together with the password on a login form (wrap the fields in an
+  /// [AutofillGroup]). `null` or empty turns autofill off for this field.
+  final Iterable<String>? autofillHints;
 
   /// Forces the layout direction of the input and the country picker.
   ///
@@ -475,6 +483,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
         controller: widget.controller,
         focusNode: _focusNode,
         keyboardType: TextInputType.phone,
+        autofillHints: widget.autofillHints,
         enabled: widget.enabled,
         maxLength: _selectedCountry.maxLength,
         inputFormatters: _phoneInputFormatters(),
@@ -527,6 +536,7 @@ class _CountryPhoneInputState extends State<CountryPhoneInput> {
                   controller: widget.controller,
                   focusNode: _focusNode,
                   keyboardType: TextInputType.phone,
+                  autofillHints: widget.autofillHints,
                   enabled: widget.enabled,
                   maxLength: _selectedCountry.maxLength,
                   inputFormatters: _phoneInputFormatters(),

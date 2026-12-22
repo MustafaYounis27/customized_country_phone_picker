@@ -1,3 +1,7 @@
+## 0.8.2
+
+- **Autofill:** new `CountryPhoneInput.autofillHints`, passed to the phone text field (same as `TextField.autofillHints`, default empty). Use `[AutofillHints.telephoneNumberNational]` so the keyboard and password managers can fill the user's number, for example together with the password on a login form wrapped in an `AutofillGroup`.
+
 ## 0.8.1
 
 - README: screenshots retaken from the example app on an iOS simulator, matching the current example (inline prefix on the signup screen, new tabs). The RTL section now shows real English / Arabic screenshots instead of test renders.
